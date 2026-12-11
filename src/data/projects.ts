@@ -1,5 +1,6 @@
 export interface Project {
   id: string;
+  slug: string;
   title: string;
   subtitle: string;
   description: string;
@@ -16,6 +17,7 @@ export interface Project {
 export const projectsData: Project[] = [
   {
     id: "project-1",
+    slug: "aura-fashion",
     title: "E-Commerce Platform",
     subtitle: "Next.js • Stripe • PostgreSQL",
     description: "A full-stack e-commerce platform with real-time inventory management.",
@@ -30,6 +32,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "project-2",
+    slug: "comming-soon",
     title: "SaaS Dashboard",
     subtitle: "React • D3.js • Node.js",
     description: "Analytics dashboard with real-time data visualization.",
@@ -43,6 +46,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "project-3",
+    slug: "comming-soon",
     title: "Portfolio CMS",
     subtitle: "Next.js • Sanity • Vercel",
     description: "Headless CMS-powered portfolio for creative professionals.",
@@ -56,6 +60,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "project-4",
+    slug: "comming-soon",
     title: "Mobile Banking App",
     subtitle: "React Native • TypeScript",
     description: "Cross-platform banking app with biometric authentication.",
@@ -69,6 +74,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "project-5",
+    slug: "comming-soon",
     title: "AI Chat Interface",
     subtitle: "Next.js • OpenAI • Tailwind",
     description: "Conversational AI interface with streaming responses.",

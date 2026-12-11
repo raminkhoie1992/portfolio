@@ -1,33 +1,40 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { Project } from "@/data/projects";
 
 interface ProjectCardProps {
   project: Project;
   index: number;
   isVisible: boolean;
-  onClick: () => void;
 }
 
-export default function ProjectCard({ project, index, isVisible, onClick }: ProjectCardProps) {
+export default function ProjectCard({ project, index, isVisible }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const isFeatured = project.featured;
 
+  // اگر slug معتبر نیست، لینک به صفحه اصلی می‌رود (یا می‌توانید غیرفعال کنید)
+  const href = project.slug && project.slug !== "coming-soon" 
+    ? `/projects/${project.slug}` 
+    : "/#projects";
+
   return (
-    <article
-      onClick={onClick}
+    <Link
+      href={href}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`group relative cursor-pointer overflow-hidden rounded-2xl transition-all duration-700 ${
+      className={`group relative block overflow-hidden rounded-2xl transition-all duration-700 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
-      } ${isFeatured ? "md:col-span-2" : ""}`}
+      } ${isFeatured ? "md:col-span-2" : ""} ${
+        project.slug === "coming-soon" ? "cursor-not-allowed opacity-60" : ""
+      }`}
       style={{ transitionDelay: `${index * 100}ms` }}
     >
       {/* Background glow on hover */}
       <div
         className={`absolute -inset-1 bg-gradient-to-r from-neon-purple via-neon-blue to-neon-cyan rounded-2xl opacity-0 blur-xl transition-opacity duration-500 ${
-          isHovered ? "opacity-40" : ""
+          isHovered && project.slug !== "coming-soon" ? "opacity-40" : ""
         }`}
       />
 
@@ -113,11 +120,11 @@ export default function ProjectCard({ project, index, isVisible, onClick }: Proj
               isHovered ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
             }`}
           >
-            <span>View Details</span>
+            <span>{project.slug === "coming-soon" ? "Coming Soon" : "View Case Study"}</span>
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
